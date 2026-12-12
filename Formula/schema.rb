@@ -1,8 +1,8 @@
 class Schema < Formula
   desc "Data language for games: bit-packed serialization code generator"
   homepage "https://github.com/mas-bandwidth/schema"
-  url "https://github.com/mas-bandwidth/schema/archive/refs/tags/v3.0.1.tar.gz"
-  sha256 "b7099a619f4b5ba33ba6b0dbdac208dcdea0d2ab7a7f6046521005bd57bf5226"
+  url "https://github.com/mas-bandwidth/schema/archive/refs/tags/v3.0.18.tar.gz"
+  sha256 "94266fd3c4a7c0ca55e77e578ac1ae73af763670432b67ae71be842b8a1d8b18"
   license "AGPL-3.0-or-later"
   head "https://github.com/mas-bandwidth/schema.git", branch: "main"
 
@@ -11,7 +11,7 @@ class Schema < Formula
   def install
     # Stamp the version the binary reports: upstream's Makefile stamps from
     # `git describe`, which a release tarball cannot provide.
-    ldflags = "-X github.com/mas-bandwidth/schema/v2/internal/version.version=v#{version}"
+    ldflags = "-X github.com/mas-bandwidth/schema/v3/internal/version.version=v#{version}"
     system "go", "build", *std_go_args(ldflags:), "./cmd/schema"
   end
 
